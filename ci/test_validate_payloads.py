@@ -73,6 +73,33 @@ class ValidatePayloadTest(unittest.TestCase):
         p["n"] = 6
         self.assertTrue(any("permutation" in e for e in self.check(p)))
 
+    def with_accepts(self, word: str = "dreams", rank: int = 1) -> dict:
+        p = make_payload()
+        h = vp.word_hash(word, SALT)
+        p["words"][h] = [rank]
+        p["accepts"] = [h]
+        return p
+
+    def test_accepted_form_of_the_answer_passes(self) -> None:
+        self.assertEqual(self.check(self.with_accepts()), [])
+
+    def test_accepted_form_must_win(self) -> None:
+        self.assertTrue(any("accepts" in e for e in self.check(self.with_accepts(rank=2))))
+
+    def test_accepted_form_must_be_listed(self) -> None:
+        p = self.with_accepts()
+        del p["accepts"]
+        self.assertTrue(any("permutation" in e for e in self.check(p)))
+
+    def test_blocked_accepted_form_fails(self) -> None:
+        errs = self.check(self.with_accepts(word="badword"))
+        self.assertTrue(any("hashed in words/alt" in e for e in errs))
+
+    def test_the_answer_itself_cannot_be_only_an_accepted_form(self) -> None:
+        p = make_payload()
+        p["accepts"] = [vp.word_hash("dream", SALT)]
+        self.assertTrue(any("rank-1" in e for e in self.check(p)))
+
     def test_answer_not_rank_one_fails(self) -> None:
         p = make_payload()
         p["s"] = encode_answer("sleep", SALT)
