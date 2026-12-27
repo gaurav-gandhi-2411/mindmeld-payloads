@@ -43,6 +43,15 @@ class SyncIssueTest(unittest.TestCase):
             self.run_sync(None, ["en down"], []).verbs(), ["label create", "issue create"]
         )
 
+    def test_alert_is_assigned_when_opened_and_while_it_persists(self) -> None:
+        for open_issue, verb, flag in (
+            (None, "create", "--assignee"),
+            ("7", "edit", "--add-assignee"),
+        ):
+            calls = self.run_sync(open_issue, ["en down"], []).calls
+            call = next(c for c in calls if c[:2] == ("issue", verb))
+            self.assertEqual(call[call.index(flag) + 1], "gaurav-gandhi-2411")
+
     def test_persisting_failure_edits_in_place_without_commenting(self) -> None:
         verbs = self.run_sync("7", ["en down"], []).verbs()
         self.assertEqual(verbs, ["issue edit"])

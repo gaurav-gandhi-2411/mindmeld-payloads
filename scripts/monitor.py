@@ -33,6 +33,9 @@ LANGS = ("en", "hi-en")
 RUNWAY_DAYS = 14
 LABEL = "payload-alert"
 TITLE = "Warmer payload alert"
+# Assigned so GitHub notifies a person: alert #9 sat unassigned and unseen for a month
+# (2026-11-17 to 12-19) while the puzzles ran out.
+ASSIGNEE = "gaurav-gandhi-2411"
 
 
 def fetch(url: str, attempts: int = 3) -> tuple[int, bytes]:
@@ -162,7 +165,17 @@ def sync_issue(failures: list[str], warnings: list[str], ok: list[str], run_url:
     )
     title = f"{TITLE}: {severity}"
     if existing:
-        gh("issue", "edit", existing, "--title", title, "--body", body)
+        gh(
+            "issue",
+            "edit",
+            existing,
+            "--title",
+            title,
+            "--body",
+            body,
+            "--add-assignee",
+            ASSIGNEE,
+        )
         return f"updated #{existing}"
     gh(
         "label",
@@ -174,7 +187,18 @@ def sync_issue(failures: list[str], warnings: list[str], ok: list[str], run_url:
         "--description",
         "Automated: hourly payload monitor",
     )
-    url = gh("issue", "create", "--title", title, "--label", LABEL, "--body", body)
+    url = gh(
+        "issue",
+        "create",
+        "--title",
+        title,
+        "--label",
+        LABEL,
+        "--assignee",
+        ASSIGNEE,
+        "--body",
+        body,
+    )
     return f"opened {url}"
 
 
