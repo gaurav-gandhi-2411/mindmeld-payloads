@@ -15,6 +15,8 @@ Two rules, both hard failures:
 2. Content. Every added or modified .json.gz must decode (gzip + JSON) and satisfy:
    - the schema (required keys and types);
    - ranks: `words` maps n distinct hashes to ranks that are exactly 1..n, and `n` matches;
+   - `accepts` (optional) lists further hashes in `words`, for other forms of the answer that
+     also win (mango / mangoes): each has rank 1 and none counts towards `n`;
    - the decoded answer hashes to the rank-1 entry (so it is in the vocab);
    - `alt` ranks are in 1..n and never collide with `words` keys;
    - hints point at the rank stored for that word;
@@ -57,6 +59,7 @@ REQUIRED = {
 # Minimum days between today (UTC) and a dated file's date for that file to be modifiable.
 # 2, not 1: the monitor and any client clock ahead of UTC can already touch tomorrow.
 MIN_UNPLAYED_LEAD_DAYS = 2
+MAX_ACCEPTS = 12
 
 
 def utc_today() -> dt.date:
@@ -111,20 +114,28 @@ def validate_payload(p: object, blocklist: set[str], path: str = "") -> list[str
     if not re.fullmatch(r"[0-9a-f]{16}", p["salt"]):
         errs.append(f"{path}: salt is not 16 hex chars")
     words, alt, n, salt = p["words"], p.get("alt") or {}, p["n"], p["salt"]
+    accepts = p.get("accepts") or []
+    if not (isinstance(accepts, list) and all(isinstance(h, str) for h in accepts)):
+        return [*errs, f"{path}: accepts must be a list of hashes"]
+    if len(set(accepts)) != len(accepts) or len(accepts) > MAX_ACCEPTS:
+        errs.append(f"{path}: accepts has duplicates or more than {MAX_ACCEPTS} entries")
+    if any(words.get(h, [None])[0] != 1 for h in accepts):
+        errs.append(f"{path}: an accepts entry is not a rank-1 word")
+    ranked = {h: v for h, v in words.items() if h not in set(accepts)}
     try:
-        ranks = [v[0] for v in words.values()]
+        ranks = [v[0] for v in ranked.values()]
     except (TypeError, IndexError, KeyError):
         return [*errs, f"{path}: words values must be [rank, ...] lists"]
-    if len(words) != n or sorted(ranks) != list(range(1, n + 1)):
+    if len(ranked) != n or sorted(ranks) != list(range(1, n + 1)):
         errs.append(
             f"{path}: ranks are not a permutation of 1..n "
-            f"(n={n}, entries={len(words)}, distinct ranks={len(set(ranks))})"
+            f"(n={n}, entries={len(ranked)}, distinct ranks={len(set(ranks))})"
         )
     try:
         answer = decode_answer(p)
     except (ValueError, UnicodeDecodeError) as e:
         return [*errs, f"{path}: answer does not decode: {e}"]
-    if words.get(word_hash(answer, salt), [None])[0] != 1:
+    if ranked.get(word_hash(answer, salt), [None])[0] != 1:
         errs.append(f"{path}: decoded answer is not the rank-1 vocab entry")
     for k, v in alt.items():
         if k in words:
