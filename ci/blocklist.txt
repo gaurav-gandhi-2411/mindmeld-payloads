@@ -1,27 +1,67 @@
 # Union blocklist used by the mindmeld generator (profanity.load_en_profanity |
-# load_hi_profanity) at mindmeld commit 9a50cfce84e2e6a5f4375fa969d4459fecfb61be.
+# load_hi_profanity) at mindmeld commit e3b359b45ddedaf952111da63ebdd23e27d4e9e6.
 # Sources: LDNOOBW en/hi (commit 5faf2ba42d7b1c0977169ec3611df25a3c08eb13, CC-BY-4.0)
 # plus curated EN/Hinglish supplements. Regenerate from the generator; do not hand-edit.
 2 girls 1 cup
 2g1c
 aand
 aandu
+absinthe
+abuse
+abused
+abuser
+abusers
+abuses
+abusing
+abusive
 acrotomophilia
+addict
+addicted
+addicting
+addicts
+afghanistan
+airstrike
+airstrikes
 alabama hot pocket
 alaskan pipeline
+alcohol
+alcoholic
+alcoholics
+alcoholism
+alcohols
+ammo
+ammunition
+amphetamine
+amphetamines
 anal
 anilingus
 anus
 apeshit
+aroused
+arse
+arsed
 arsehole
+arses
 ass
+assassin
+assassinated
+assassination
+assassinations
+assassins
+assed
+asses
 asshole
+assholes
 assmunch
+auschwitz
 auto erotic
 autoerotic
+ayatollah
+ayatollahs
 babeland
 baby batter
 baby juice
+bacardi
 bakwaas
 balatkar
 balatkari
@@ -36,9 +76,14 @@ bangbus
 bareback
 barely legal
 barenaked
+barmaid
+bartender
+bartenders
 bastard
 bastardo
+bastards
 bastinado
+batshit
 bbw
 bc
 bdsm
@@ -47,6 +92,11 @@ beaners
 beastiality
 beaver cleaver
 beaver lips
+beer
+beers
+behead
+beheaded
+beheading
 behen chod
 behenchod
 behnchod
@@ -78,46 +128,87 @@ bimbo
 bimbos
 birdlock
 bitch
+bitched
 bitches
+bitchin
+bitching
+bitchy
 black cock
 blonde action
 blonde on blonde action
 blow job
 blow your load
 blowjob
+blowjobs
 blue waffle
 blumpkin
 bollocks
+bomb
+bombed
+bomber
+bombers
+bombing
+bombings
+bombs
 bondage
 boner
+boners
+bongs
 boob
 boobe
 boobs
+booby
 booty call
+booze
+boozer
+boozy
+bordeaux
+bourbon
+bourbons
+brandy
+breasted
+breasts
+brewed
+brewer
+breweries
+brewers
+brewery
+brewing
+brothel
+brothels
 brown showers
 brunette action
 bsdk
+bugger
+buggers
 bukkake
 bulldyke
 bullet vibe
 bullshit
+bullshitting
 bung hole
 bunghole
 busty
 butt
 buttcheeks
 butthole
+butts
 camel toe
 camgirl
 camslut
 camwhore
+cannabis
+caresses
 carpet muncher
 carpetmuncher
 chakka
 chakke
 chamaar
 chamar
+champagne
+chardonnay
 chinaal
+chinaman
 chink
 chinki
 chocolate rosebuds
@@ -153,14 +244,25 @@ chutiya
 chutiyapa
 chutiye
 cialis
+cigar
+cigarette
+cigarettes
+cigars
 circlejerk
 cleveland steamer
 clit
 clitoris
 clover clamps
 clusterfuck
+cocaine
 cock
 cocks
+cocksucker
+cocktail
+cocktails
+coitus
+collared
+coochie
 coon
 coons
 coprolagnia
@@ -170,10 +272,13 @@ crap
 creampie
 cum
 cumming
+cums
 cumshot
 cumshots
 cunnilingus
 cunt
+cunts
+daesh
 damn
 darkie
 date rape
@@ -182,12 +287,21 @@ deep throat
 deepthroat
 dendrophilia
 dick
+dicked
 dickhead
+dickheads
+dicks
+dicky
 dildo
+dildos
 dingleberries
 dingleberry
+dipshit
+dirtbag
 dirty pillows
 dirty sanchez
+distilleries
+distillery
 dog style
 doggie style
 doggiestyle
@@ -198,46 +312,88 @@ domination
 dominatrix
 dommes
 donkey punch
+doobie
+dope
+dopey
 double dong
 double penetration
 dp action
+drug
+drugged
+drugging
+drugs
+drunk
+drunkard
+drunken
+drunkenness
+drunks
 dry hump
 dumbass
+dumbasses
 dvda
 dyke
+dykes
 eat my ass
 ecchi
+ecstasy
+ejaculate
 ejaculation
+erectile
 erection
+erections
 erotic
+erotica
 erotism
 escort
+escorting
+escorts
 eunuch
+executed
+execution
+executioner
+executioners
+executions
 fag
 faggot
+faggots
+fags
+fap
 fecal
 felch
 fellatio
 feltch
 female squirting
 femdom
+fentanyl
 fetish
 fetishes
 figging
 fingerbang
+fingered
 fingering
+firearm
+firearms
+fisted
 fisting
+fondle
+fondling
 foot fetish
 footjob
 frotting
 fuck
 fuck buttons
+fucked
+fucken
 fucker
+fuckers
+fuckery
 fuckin
 fucking
+fucks
 fucktards
 fudge packer
 fudgepacker
+fuk
 futanari
 g-spot
 gaand
@@ -255,11 +411,15 @@ gangbang
 gashti
 gasti
 gay sex
+gaza
 genital
 genitals
+genocidal
+genocide
 ghassa
 ghasti
 giant cock
+gin
 girl on
 girl on top
 girls gone wild
@@ -267,53 +427,115 @@ goatcx
 goatse
 god damn
 goddamn
+goddamned
 gokkun
 golden shower
 goo girl
 goodpoop
 goregasm
+grenade
+grenades
 grope
+groped
+groping
 group sex
 gucchi
 gucchu
+gun
+gunfire
+gunman
+gunmen
+guns
+gunshot
+gunshots
 guro
+haji
+hallucinogenic
+hamas
 hand job
+handgun
+handguns
 handjob
+hanged
+hangover
+hangovers
 harami
 haramkhor
 haramzada
 haramzade
+harassed
+harassing
+harassment
 hard core
 hardcore
 hardon
+hash
+hashish
 hawas
 hawas ke pujari
+hebron
+heineken
 hell
+hellhole
 hentai
+heroin
+hezbollah
 hijda
 hijde
 hijra
 hitler
+holocaust
+homicide
+homicides
 homoerotic
+homophobe
+homophobes
+homophobia
+homophobic
 honkey
+honky
 hooker
 hookers
 horny
+horseshit
 hot carl
 hot chick
+hottie
+hotties
 how to kill
 how to murder
 huge fat
 humping
+idiot
+idiotic
+idiots
 incest
+incestuous
+insurgency
+insurgent
+insurgents
 intercourse
+intoxicated
+intoxicating
+intoxication
+iran
+iraq
+isil
+isis
+islamophobic
+israel
 jack off
 jackass
 jail bait
 jailbait
+jap
+japs
 jelly donut
 jerk
 jerk off
+jerked
+jerking
+jerks
 jhaant
 jhant
 jhant chaatu
@@ -325,6 +547,11 @@ jhatu
 jigaboo
 jiggaboo
 jiggerboo
+jihad
+jihadi
+jihadis
+jihadist
+jihadists
 jizz
 juggs
 kamina
@@ -332,36 +559,66 @@ kamine
 kaminey
 kamini
 kanjar
+kashmir
+kidnapped
+kidnapper
+kidnappers
+kidnapping
+kidnappings
 kike
+killin
+killings
 kinbaku
 kinkster
 kinky
+knifed
 knobbing
-kutta
 kutta kamina
 kutte ki aulad
 kutte ki jat
 kutti
 kuttiya
+ladyboy
+lager
+landmine
+landmines
 lauda
 launde
 lavda
 lawda
 leather restraint
 leather straight jacket
+lebanon
 lemon party
+lewinsky
+lingerie
+liquor
+liquors
 livesex
 loda
 lode
 lodu
 lolita
 lovemaking
+lowlife
+lsd
+lube
 lund
 lund choos
 lund ka bakkal
 lund khajoor
 lundtopi
 lundure
+lust
+luster
+lustful
+lusting
+lusts
+lusty
+lynch
+lynched
+lynching
+lynchings
 maa ki
 maa ki aankh
 maa ki chut
@@ -374,12 +631,28 @@ madharchod
 madhavchod
 make me come
 male squirting
+marijuana
+massacre
+massacred
+massacres
 masturbate
+masturbated
+masturbates
 masturbating
 masturbation
 mc
+mead
 menage a trois
+mercenaries
+merlot
+meth
+methamphetamine
 milf
+milfs
+militant
+militants
+missile
+missiles
 missionary position
 molest
 molested
@@ -388,11 +661,25 @@ molesters
 molesting
 mong
 mooh mein le
+moonshine
+moron
+morons
+morphine
 motherfucker
+motherfuckers
+motherfuckin
+motherfucking
 mound of venus
 mr hands
 muff diver
 muffdiving
+murder
+murdered
+murderer
+murderers
+murdering
+murderous
+murders
 mutth
 mutthal
 najayaz
@@ -400,15 +687,23 @@ najayaz aulaad
 najayaz paidaish
 naked
 nambla
+narcotic
+narcotics
 nawashi
 nazi
 nazis
+nazism
 negro
 negroes
+negros
 neonazi
+netanyahu
+nicotine
 nig nog
 nigga
+niggas
 nigger
+niggers
 nimphomania
 nipple
 nipples
@@ -416,6 +711,7 @@ nsfw
 nsfw images
 nude
 nudes
+nudist
 nudity
 nutten
 nympho
@@ -424,28 +720,48 @@ octopussy
 omorashi
 one cup two girls
 one guy one jar
+opiate
+opiates
+opioid
+opioids
+opium
 orgasm
+orgasmic
 orgasms
 orgy
+overdose
+overdosed
+overdoses
+overdosing
 paedophile
 paedophiles
 paki
+pakistan
+palestine
+pansy
 panties
 panty
-pataka
-patakha
+pedo
 pedobear
 pedophile
 pedophiles
+pedophilia
 pegging
 penis
+penises
+phallic
 phone sex
 piece of shit
 pikey
 piss
 piss pig
+pissed
+pisses
 pissing
 pisspig
+pissy
+pistol
+pistols
 playboy
 pleasure chest
 pole smoker
@@ -456,21 +772,36 @@ poontang
 poop chute
 poopchute
 porn
+pornhub
 porno
+pornographic
 pornography
+pornstar
+pornstars
 prick
 prince albert piercing
+prosecco
+prostitute
+prostitutes
+prostitution
+psychedelic
 pthc
 pubes
+pubs
 punany
 pussy
+putin
 queaf
 queef
 quim
 raand
 raandi
+racism
+racist
+racists
 raghead
 raging boner
+ramallah
 randaap
 randi
 randi rona
@@ -478,17 +809,28 @@ randikhana
 randwa
 rape
 raped
+rapes
 raping
 rapist
 rapists
+raunchy
 rectum
 retard
 retarded
+retards
 reverse cowgirl
+rifle
+rifles
 rimjob
 rimming
+riot
+rioters
+rioting
+riots
 rosy palm
 rosy palm and her 5 sisters
+rum
+russia
 rusty trombone
 s&m
 saala
@@ -500,13 +842,22 @@ sadism
 sala
 sali
 santorum
+sauvignon
+savage
+savages
 scat
 schlong
 scissoring
+scotch
 scrotum
+seductive
 semen
+sensuality
 sex
 sexcam
+sexed
+sexes
+sexiness
 sexo
 sexual
 sexuality
@@ -518,20 +869,47 @@ shemale
 shibari
 shit
 shitblimp
+shite
 shithead
+shithole
+shitless
+shitload
+shits
+shitter
+shittiest
+shitting
 shitty
 shota
+shotgun
+shotguns
 shrimping
+sissy
 skeet
+skinhead
+skinheads
 slanteye
+slaughter
+slaughtered
+slaughterhouse
+slaughterhouses
+slaughtering
 slut
+sluts
 slutty
+smoker
+smokers
+smoking
 smut
 snatch
+snatches
+sniper
+snipers
 snowballing
 sodomize
 sodomy
 son of a bitch
+spanked
+spanking
 spastic
 sperm
 spic
@@ -540,37 +918,76 @@ splooge moose
 spooge
 spread legs
 spunk
+stab
+stabbed
+stabbing
+stabbings
+stabs
+stalker
+stalkers
+stalking
+steroids
+stoned
+stoner
+stoners
+strangle
+strangled
+strangler
+strangling
 strap on
 strapon
 strappado
 strip club
 stripper
 strippers
+stupid
+stupider
+stupidity
+stupidly
 style doggy
-suar
 suar ke lund
 suar ki aulad
 suck
+sucked
+sucker
+suckers
+sucking
 sucks
+sudan
+suicidal
+suicide
 suicide girls
+suicides
 sultry women
-suwar
 swastika
+swastikas
 swinger
+syria
 tainted love
+taliban
 taste my
 tatte
 tatti
 tea bagging
+tequila
 tere maa ki
 teri maa
 teri maa ka bhosada
 teri maa ka boba chusu
 teri maa ki behenchod
 teri maa ki chut
+terror
+terrorism
+terrorist
+terrorists
+terrorize
+terrorized
+terrorizing
+terrors
 tharak
 tharki
 threesome
+threesomes
 throating
 thumbzilla
 tied up
@@ -579,31 +996,52 @@ tit
 tits
 titties
 titty
+tobacco
 tongue in a
 topless
+torture
+tortured
+tortures
+torturing
 tosser
 towelhead
 tranny
+transphobia
+transphobic
 tribadism
 tu chuda
 tub girl
 tubgirl
 tushy
 twat
+twats
 twink
 twinkie
 two girls one cup
-ullu
+ukraine
 ullu ka pattha
 undressing
 upskirt
 urethra play
 urophilia
 vagina
+vaginas
+vape
+vaping
 venus mound
 viagra
 vibrator
+vibrators
+vineyard
+vineyards
+violence
+violent
+violently
 violet wand
+virgin
+virginity
+virgins
+vodka
 vorarephilia
 voyeur
 voyeurweb
@@ -611,10 +1049,32 @@ voyuer
 vulva
 wank
 wanker
+wankers
+wanking
+warhead
+warheads
+weapon
+weaponry
+weapons
+weed
 wet dream
 wetback
+whiskey
+whisky
 white power
+whitey
 whore
+whores
+whoring
+wine
+winemaker
+winemakers
+winemaking
+wineries
+winery
+wines
+womanizer
+wop
 worldsex
 wrapping men
 wrinkled starfish
@@ -622,6 +1082,9 @@ xx
 xxx
 yaoi
 yellow showers
+yemen
 yiffy
+zionist
+zionists
 zoophilia
 🖕
