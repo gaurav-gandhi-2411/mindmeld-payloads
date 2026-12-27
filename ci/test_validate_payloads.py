@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import datetime as dt
 import copy
 import gzip
 import hashlib
@@ -174,6 +175,66 @@ class ImmutabilityTest(unittest.TestCase):
         self.write("en/2026-11-02.json.gz", bad)
         self.commit("bad add")
         self.assertEqual(vp.main([self.base]), 1)
+
+    def _pin_today(self, iso: str) -> None:
+        orig = vp.utc_today
+        vp.utc_today = lambda: dt.date.fromisoformat(iso)
+        self.addCleanup(setattr, vp, "utc_today", orig)
+
+    def _modify(self, date: str) -> None:
+        p = make_payload(date=date)
+        p["clue"] = "changed"
+        self.write(f"en/{date}.json.gz", p)
+        self.commit("modify")
+
+    def _base_with(self, date: str) -> None:
+        self.write(f"en/{date}.json.gz", make_payload(date=date))
+        self.base = self.commit("base future")
+
+    def test_modifying_a_date_two_days_ahead_passes(self) -> None:
+        self._pin_today("2026-10-30")  # 2026-11-01 is today+2
+        self._modify("2026-11-01")
+        self.assertEqual(vp.main([self.base]), 0)
+
+    def test_modifying_tomorrow_fails(self) -> None:
+        self._pin_today("2026-10-31")  # 2026-11-01 is today+1
+        self._modify("2026-11-01")
+        self.assertEqual(vp.main([self.base]), 1)
+
+    def test_modifying_today_fails(self) -> None:
+        self._pin_today("2026-11-01")
+        self._modify("2026-11-01")
+        self.assertEqual(vp.main([self.base]), 1)
+
+    def test_modifying_a_past_date_fails_under_real_clock(self) -> None:
+        # No pin: 2026-11-01 is in the past for any real CI run of this suite.
+        self._modify("2026-11-01")
+        self.assertEqual(vp.main([self.base]), 1)
+
+    def test_deleting_a_future_date_fails(self) -> None:
+        self._pin_today("2026-10-01")
+        (self.root / "en" / "2026-11-01.json.gz").unlink()
+        self.commit("delete future")
+        self.assertEqual(vp.main([self.base]), 1)
+
+    def test_modifying_a_future_date_with_invalid_content_fails(self) -> None:
+        self._pin_today("2026-10-01")
+        bad = make_payload(date="2026-11-01")
+        bad["words"] = copy.deepcopy(bad["words"])
+        bad["words"][list(bad["words"])[1]] = [1]
+        self.write("en/2026-11-01.json.gz", bad)
+        self.commit("bad modify")
+        self.assertEqual(vp.main([self.base]), 1)
+
+    def test_one_unplayed_and_one_played_modification_fails(self) -> None:
+        self._base_with("2026-12-01")
+        self._pin_today("2026-11-15")  # 11-01 played, 12-01 unplayed
+        self._modify("2026-12-01")
+        self._modify("2026-11-01")
+        self.assertEqual(vp.main([self.base]), 1)
+
+    def test_unparseable_date_is_never_modifiable(self) -> None:
+        self.assertFalse(vp.modifiable_unplayed("en/2026-13-40.json.gz", dt.date(2020, 1, 1)))
 
     def test_manifest_byte_mismatch_fails(self) -> None:
         (self.root / "manifest.json").write_text(

@@ -3,8 +3,15 @@
 Two rules, both hard failures:
 
 1. Immutability. A dated puzzle file ({lang}/YYYY-MM-DD.json.gz) that exists at the base
-   commit may never be modified or deleted. Published dates are what players already played;
-   a byte change silently rewrites history and breaks shared results.
+   commit may never be deleted, and may never be modified once a player could have loaded it.
+   Played dates are what players already played; a byte change silently rewrites history and
+   breaks shared results. A file dated at least MIN_UNPLAYED_LEAD_DAYS (2) after today (UTC,
+   at validation time) has not been served to anyone yet: the app fetches only the current
+   date, and the monitor at most tomorrow. Such a file may be modified (it still has to pass
+   every content check below). This lets an owner-approved schedule change reach future
+   dates (2026-12-19, GG decision A) without opening any played date. CI re-runs on the push
+   to main, so a modification that was far enough ahead at PR time but not at merge time
+   still fails there.
 2. Content. Every added or modified .json.gz must decode (gzip + JSON) and satisfy:
    - the schema (required keys and types);
    - ranks: `words` maps n distinct hashes to ranks that are exactly 1..n, and `n` matches;
@@ -22,6 +29,7 @@ Usage: python ci/validate_payloads.py <base-sha> [<head-sha>]   (head defaults t
 from __future__ import annotations
 
 import base64
+import datetime as dt
 import gzip
 import hashlib
 import json
@@ -46,6 +54,26 @@ REQUIRED = {
     "clue": str,
     "s": str,
 }
+# Minimum days between today (UTC) and a dated file's date for that file to be modifiable.
+# 2, not 1: the monitor and any client clock ahead of UTC can already touch tomorrow.
+MIN_UNPLAYED_LEAD_DAYS = 2
+
+
+def utc_today() -> dt.date:
+    """Today in UTC; a function so tests can pin it."""
+    return dt.datetime.now(dt.timezone.utc).date()
+
+
+def modifiable_unplayed(path: str, today: dt.date) -> bool:
+    """True only for a dated file whose date is >= today + MIN_UNPLAYED_LEAD_DAYS.
+    An unparseable date is never modifiable (fail closed)."""
+    try:
+        day = dt.date.fromisoformat(path.rsplit("/", 1)[-1][: len("YYYY-MM-DD")])
+    except ValueError:
+        return False
+    return (day - today).days >= MIN_UNPLAYED_LEAD_DAYS
+
+
 # The client's answer obfuscation key. It ships in the public web bundle; not a secret.
 OBFUSCATION_KEY = "mindmeld-secret-v1"
 TOKEN = re.compile(r"[^\W\d_]+")
@@ -143,10 +171,16 @@ def main(argv: list[str]) -> int:
     changes = changed_files(base, head)
     blocklist = load_blocklist()
     checked = 0
+    today = utc_today()
     for status, path in changes:
-        if DATED.match(path) and status in ("M", "D"):
-            verb = "modified" if status == "M" else "deleted"
-            errors.append(f"{path}: published date file {verb} -- published dates are immutable")
+        if DATED.match(path) and status == "D":
+            errors.append(f"{path}: published date file deleted -- published dates are immutable")
+            continue
+        if DATED.match(path) and status == "M" and not modifiable_unplayed(path, today):
+            errors.append(
+                f"{path}: published date file modified -- dates before today+"
+                f"{MIN_UNPLAYED_LEAD_DAYS} (UTC {today}) are immutable"
+            )
             continue
         if path.endswith(".json.gz") and status in ("A", "M"):
             try:
