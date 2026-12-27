@@ -43,8 +43,7 @@
         {
           "date": "2026-06-19",
           "file": "en/2026-06-19.json.gz",
-          "bytes": 777159,
-          "archive": false
+          "bytes": 777159
         },
         {
           "date": "2026-06-20",
@@ -59,8 +58,7 @@
         {
           "date": "2026-06-22",
           "file": "en/2026-06-22.json.gz",
-          "bytes": 777358,
-          "archive": false
+          "bytes": 777358
         },
         {
           "date": "2026-06-23",
@@ -85,8 +83,7 @@
         {
           "date": "2026-06-27",
           "file": "en/2026-06-27.json.gz",
-          "bytes": 779443,
-          "archive": false
+          "bytes": 779443
         },
         {
           "date": "2026-06-28",
@@ -101,8 +98,7 @@
         {
           "date": "2026-06-30",
           "file": "en/2026-06-30.json.gz",
-          "bytes": 778102,
-          "archive": false
+          "bytes": 778102
         },
         {
           "date": "2026-07-01",
@@ -137,8 +133,7 @@
         {
           "date": "2026-07-07",
           "file": "en/2026-07-07.json.gz",
-          "bytes": 776456,
-          "archive": false
+          "bytes": 776456
         },
         {
           "date": "2026-07-08",
@@ -158,8 +153,7 @@
         {
           "date": "2026-07-11",
           "file": "en/2026-07-11.json.gz",
-          "bytes": 776618,
-          "archive": false
+          "bytes": 776618
         },
         {
           "date": "2026-07-12",
@@ -184,20 +178,17 @@
         {
           "date": "2026-07-16",
           "file": "en/2026-07-16.json.gz",
-          "bytes": 778379,
-          "archive": false
+          "bytes": 778379
         },
         {
           "date": "2026-07-17",
           "file": "en/2026-07-17.json.gz",
-          "bytes": 778025,
-          "archive": false
+          "bytes": 778025
         },
         {
           "date": "2026-07-18",
           "file": "en/2026-07-18.json.gz",
-          "bytes": 777016,
-          "archive": false
+          "bytes": 777016
         },
         {
           "date": "2026-07-19",
@@ -212,8 +203,7 @@
         {
           "date": "2026-07-21",
           "file": "en/2026-07-21.json.gz",
-          "bytes": 778211,
-          "archive": false
+          "bytes": 778211
         },
         {
           "date": "2026-07-22",
@@ -223,8 +213,7 @@
         {
           "date": "2026-07-23",
           "file": "en/2026-07-23.json.gz",
-          "bytes": 778444,
-          "archive": false
+          "bytes": 778444
         },
         {
           "date": "2026-07-24",
@@ -234,8 +223,7 @@
         {
           "date": "2026-07-25",
           "file": "en/2026-07-25.json.gz",
-          "bytes": 777941,
-          "archive": false
+          "bytes": 777941
         },
         {
           "date": "2026-07-26",
@@ -250,8 +238,7 @@
         {
           "date": "2026-07-28",
           "file": "en/2026-07-28.json.gz",
-          "bytes": 777153,
-          "archive": false
+          "bytes": 777153
         },
         {
           "date": "2026-07-29",
@@ -286,20 +273,17 @@
         {
           "date": "2026-08-04",
           "file": "en/2026-08-04.json.gz",
-          "bytes": 778826,
-          "archive": false
+          "bytes": 778826
         },
         {
           "date": "2026-08-05",
           "file": "en/2026-08-05.json.gz",
-          "bytes": 777558,
-          "archive": false
+          "bytes": 777558
         },
         {
           "date": "2026-08-06",
           "file": "en/2026-08-06.json.gz",
-          "bytes": 778138,
-          "archive": false
+          "bytes": 778138
         },
         {
           "date": "2026-08-07",
@@ -314,8 +298,7 @@
         {
           "date": "2026-08-09",
           "file": "en/2026-08-09.json.gz",
-          "bytes": 778607,
-          "archive": false
+          "bytes": 778607
         },
         {
           "date": "2026-08-10",
@@ -330,14 +313,12 @@
         {
           "date": "2026-08-12",
           "file": "en/2026-08-12.json.gz",
-          "bytes": 777967,
-          "archive": false
+          "bytes": 777967
         },
         {
           "date": "2026-08-13",
           "file": "en/2026-08-13.json.gz",
-          "bytes": 778866,
-          "archive": false
+          "bytes": 778866
         },
         {
           "date": "2026-08-14",
@@ -347,8 +328,7 @@
         {
           "date": "2026-08-15",
           "file": "en/2026-08-15.json.gz",
-          "bytes": 779752,
-          "archive": false
+          "bytes": 779752
         },
         {
           "date": "2026-08-16",
@@ -358,14 +338,12 @@
         {
           "date": "2026-08-17",
           "file": "en/2026-08-17.json.gz",
-          "bytes": 779357,
-          "archive": false
+          "bytes": 779357
         },
         {
           "date": "2026-08-18",
           "file": "en/2026-08-18.json.gz",
-          "bytes": 778408,
-          "archive": false
+          "bytes": 778408
         },
         {
           "date": "2026-10-31",
@@ -395,8 +373,7 @@
         {
           "date": "2026-11-05",
           "file": "en/2026-11-05.json.gz",
-          "bytes": 775439,
-          "archive": false
+          "bytes": 775439
         },
         {
           "date": "2026-11-06",
@@ -421,8 +398,7 @@
         {
           "date": "2026-11-10",
           "file": "en/2026-11-10.json.gz",
-          "bytes": 777491,
-          "archive": false
+          "bytes": 777491
         },
         {
           "date": "2026-11-11",
@@ -437,8 +413,7 @@
         {
           "date": "2026-11-13",
           "file": "en/2026-11-13.json.gz",
-          "bytes": 776722,
-          "archive": false
+          "bytes": 776722
         },
         {
           "date": "2026-11-14",
@@ -473,8 +448,7 @@
         {
           "date": "2026-11-20",
           "file": "en/2026-11-20.json.gz",
-          "bytes": 774830,
-          "archive": false
+          "bytes": 774830
         },
         {
           "date": "2026-11-21",
@@ -494,8 +468,7 @@
         {
           "date": "2026-11-24",
           "file": "en/2026-11-24.json.gz",
-          "bytes": 774908,
-          "archive": false
+          "bytes": 774908
         },
         {
           "date": "2026-11-25",
@@ -520,8 +493,7 @@
         {
           "date": "2026-11-29",
           "file": "en/2026-11-29.json.gz",
-          "bytes": 776385,
-          "archive": false
+          "bytes": 776385
         },
         {
           "date": "2026-11-30",
@@ -531,8 +503,7 @@
         {
           "date": "2026-12-18",
           "file": "en/2026-12-18.json.gz",
-          "bytes": 775145,
-          "archive": false
+          "bytes": 775145
         },
         {
           "date": "2026-12-19",
@@ -542,8 +513,7 @@
         {
           "date": "2026-12-20",
           "file": "en/2026-12-20.json.gz",
-          "bytes": 775214,
-          "archive": false
+          "bytes": 775214
         },
         {
           "date": "2026-12-21",
@@ -563,8 +533,7 @@
         {
           "date": "2026-12-24",
           "file": "en/2026-12-24.json.gz",
-          "bytes": 776953,
-          "archive": false
+          "bytes": 776953
         },
         {
           "date": "2026-12-25",
@@ -579,8 +548,7 @@
         {
           "date": "2026-12-27",
           "file": "en/2026-12-27.json.gz",
-          "bytes": 775083,
-          "archive": false
+          "bytes": 775083
         },
         {
           "date": "2026-12-28",
@@ -1445,8 +1413,7 @@
         {
           "date": "2026-06-13",
           "file": "hi-en/2026-06-13.json.gz",
-          "bytes": 153601,
-          "archive": false
+          "bytes": 153601
         },
         {
           "date": "2026-06-14",
@@ -1456,8 +1423,7 @@
         {
           "date": "2026-06-15",
           "file": "hi-en/2026-06-15.json.gz",
-          "bytes": 153988,
-          "archive": false
+          "bytes": 153988
         },
         {
           "date": "2026-06-16",
@@ -1472,8 +1438,7 @@
         {
           "date": "2026-06-18",
           "file": "hi-en/2026-06-18.json.gz",
-          "bytes": 153557,
-          "archive": false
+          "bytes": 153557
         },
         {
           "date": "2026-06-19",
@@ -1498,14 +1463,12 @@
         {
           "date": "2026-06-23",
           "file": "hi-en/2026-06-23.json.gz",
-          "bytes": 153957,
-          "archive": false
+          "bytes": 153957
         },
         {
           "date": "2026-06-24",
           "file": "hi-en/2026-06-24.json.gz",
-          "bytes": 154274,
-          "archive": false
+          "bytes": 154274
         },
         {
           "date": "2026-06-25",
@@ -1530,8 +1493,7 @@
         {
           "date": "2026-06-29",
           "file": "hi-en/2026-06-29.json.gz",
-          "bytes": 154153,
-          "archive": false
+          "bytes": 154153
         },
         {
           "date": "2026-06-30",
@@ -1541,8 +1503,7 @@
         {
           "date": "2026-07-01",
           "file": "hi-en/2026-07-01.json.gz",
-          "bytes": 153708,
-          "archive": false
+          "bytes": 153708
         },
         {
           "date": "2026-07-02",
@@ -1592,8 +1553,7 @@
         {
           "date": "2026-07-11",
           "file": "hi-en/2026-07-11.json.gz",
-          "bytes": 153954,
-          "archive": false
+          "bytes": 153954
         },
         {
           "date": "2026-07-12",
@@ -1603,14 +1563,12 @@
         {
           "date": "2026-07-13",
           "file": "hi-en/2026-07-13.json.gz",
-          "bytes": 153693,
-          "archive": false
+          "bytes": 153693
         },
         {
           "date": "2026-07-14",
           "file": "hi-en/2026-07-14.json.gz",
-          "bytes": 153952,
-          "archive": false
+          "bytes": 153952
         },
         {
           "date": "2026-07-15",
@@ -1630,20 +1588,17 @@
         {
           "date": "2026-07-18",
           "file": "hi-en/2026-07-18.json.gz",
-          "bytes": 153578,
-          "archive": false
+          "bytes": 153578
         },
         {
           "date": "2026-07-19",
           "file": "hi-en/2026-07-19.json.gz",
-          "bytes": 154413,
-          "archive": false
+          "bytes": 154413
         },
         {
           "date": "2026-07-20",
           "file": "hi-en/2026-07-20.json.gz",
-          "bytes": 153679,
-          "archive": false
+          "bytes": 153679
         },
         {
           "date": "2026-07-21",
@@ -1653,8 +1608,7 @@
         {
           "date": "2026-07-22",
           "file": "hi-en/2026-07-22.json.gz",
-          "bytes": 154063,
-          "archive": false
+          "bytes": 154063
         },
         {
           "date": "2026-07-23",
@@ -1679,14 +1633,12 @@
         {
           "date": "2026-07-27",
           "file": "hi-en/2026-07-27.json.gz",
-          "bytes": 154167,
-          "archive": false
+          "bytes": 154167
         },
         {
           "date": "2026-07-28",
           "file": "hi-en/2026-07-28.json.gz",
-          "bytes": 154218,
-          "archive": false
+          "bytes": 154218
         },
         {
           "date": "2026-07-29",
@@ -1701,8 +1653,7 @@
         {
           "date": "2026-07-31",
           "file": "hi-en/2026-07-31.json.gz",
-          "bytes": 154329,
-          "archive": false
+          "bytes": 154329
         },
         {
           "date": "2026-08-01",
@@ -1722,8 +1673,7 @@
         {
           "date": "2026-08-04",
           "file": "hi-en/2026-08-04.json.gz",
-          "bytes": 154110,
-          "archive": false
+          "bytes": 154110
         },
         {
           "date": "2026-08-05",
@@ -1733,8 +1683,7 @@
         {
           "date": "2026-08-06",
           "file": "hi-en/2026-08-06.json.gz",
-          "bytes": 154350,
-          "archive": false
+          "bytes": 154350
         },
         {
           "date": "2026-08-07",
@@ -1749,62 +1698,52 @@
         {
           "date": "2026-08-09",
           "file": "hi-en/2026-08-09.json.gz",
-          "bytes": 154436,
-          "archive": false
+          "bytes": 154436
         },
         {
           "date": "2026-08-10",
           "file": "hi-en/2026-08-10.json.gz",
-          "bytes": 153989,
-          "archive": false
+          "bytes": 153989
         },
         {
           "date": "2026-08-11",
           "file": "hi-en/2026-08-11.json.gz",
-          "bytes": 153906,
-          "archive": false
+          "bytes": 153906
         },
         {
           "date": "2026-08-12",
           "file": "hi-en/2026-08-12.json.gz",
-          "bytes": 154045,
-          "archive": false
+          "bytes": 154045
         },
         {
           "date": "2026-08-13",
           "file": "hi-en/2026-08-13.json.gz",
-          "bytes": 154337,
-          "archive": false
+          "bytes": 154337
         },
         {
           "date": "2026-08-14",
           "file": "hi-en/2026-08-14.json.gz",
-          "bytes": 154110,
-          "archive": false
+          "bytes": 154110
         },
         {
           "date": "2026-08-15",
           "file": "hi-en/2026-08-15.json.gz",
-          "bytes": 154272,
-          "archive": false
+          "bytes": 154272
         },
         {
           "date": "2026-08-16",
           "file": "hi-en/2026-08-16.json.gz",
-          "bytes": 154011,
-          "archive": false
+          "bytes": 154011
         },
         {
           "date": "2026-08-17",
           "file": "hi-en/2026-08-17.json.gz",
-          "bytes": 154292,
-          "archive": false
+          "bytes": 154292
         },
         {
           "date": "2026-08-18",
           "file": "hi-en/2026-08-18.json.gz",
-          "bytes": 154347,
-          "archive": false
+          "bytes": 154347
         },
         {
           "date": "2026-10-31",
@@ -1814,8 +1753,7 @@
         {
           "date": "2026-11-01",
           "file": "hi-en/2026-11-01.json.gz",
-          "bytes": 153918,
-          "archive": false
+          "bytes": 153918
         },
         {
           "date": "2026-11-02",
@@ -1840,14 +1778,12 @@
         {
           "date": "2026-11-06",
           "file": "hi-en/2026-11-06.json.gz",
-          "bytes": 154274,
-          "archive": false
+          "bytes": 154274
         },
         {
           "date": "2026-11-07",
           "file": "hi-en/2026-11-07.json.gz",
-          "bytes": 154449,
-          "archive": false
+          "bytes": 154449
         },
         {
           "date": "2026-11-08",
@@ -1862,8 +1798,7 @@
         {
           "date": "2026-11-10",
           "file": "hi-en/2026-11-10.json.gz",
-          "bytes": 154014,
-          "archive": false
+          "bytes": 154014
         },
         {
           "date": "2026-11-11",
@@ -1873,8 +1808,7 @@
         {
           "date": "2026-11-12",
           "file": "hi-en/2026-11-12.json.gz",
-          "bytes": 154321,
-          "archive": false
+          "bytes": 154321
         },
         {
           "date": "2026-11-13",
@@ -1884,8 +1818,7 @@
         {
           "date": "2026-11-14",
           "file": "hi-en/2026-11-14.json.gz",
-          "bytes": 153929,
-          "archive": false
+          "bytes": 153929
         },
         {
           "date": "2026-11-15",
@@ -1915,8 +1848,7 @@
         {
           "date": "2026-11-20",
           "file": "hi-en/2026-11-20.json.gz",
-          "bytes": 154347,
-          "archive": false
+          "bytes": 154347
         },
         {
           "date": "2026-11-21",
@@ -1936,8 +1868,7 @@
         {
           "date": "2026-11-24",
           "file": "hi-en/2026-11-24.json.gz",
-          "bytes": 154153,
-          "archive": false
+          "bytes": 154153
         },
         {
           "date": "2026-11-25",
@@ -1947,14 +1878,12 @@
         {
           "date": "2026-11-26",
           "file": "hi-en/2026-11-26.json.gz",
-          "bytes": 153857,
-          "archive": false
+          "bytes": 153857
         },
         {
           "date": "2026-11-27",
           "file": "hi-en/2026-11-27.json.gz",
-          "bytes": 153969,
-          "archive": false
+          "bytes": 153969
         },
         {
           "date": "2026-11-28",
@@ -1974,14 +1903,12 @@
         {
           "date": "2026-12-18",
           "file": "hi-en/2026-12-18.json.gz",
-          "bytes": 154433,
-          "archive": false
+          "bytes": 154433
         },
         {
           "date": "2026-12-19",
           "file": "hi-en/2026-12-19.json.gz",
-          "bytes": 153731,
-          "archive": false
+          "bytes": 153731
         },
         {
           "date": "2026-12-20",
@@ -1991,8 +1918,7 @@
         {
           "date": "2026-12-21",
           "file": "hi-en/2026-12-21.json.gz",
-          "bytes": 154548,
-          "archive": false
+          "bytes": 154548
         },
         {
           "date": "2026-12-22",
@@ -2002,20 +1928,17 @@
         {
           "date": "2026-12-23",
           "file": "hi-en/2026-12-23.json.gz",
-          "bytes": 154087,
-          "archive": false
+          "bytes": 154087
         },
         {
           "date": "2026-12-24",
           "file": "hi-en/2026-12-24.json.gz",
-          "bytes": 154052,
-          "archive": false
+          "bytes": 154052
         },
         {
           "date": "2026-12-25",
           "file": "hi-en/2026-12-25.json.gz",
-          "bytes": 154232,
-          "archive": false
+          "bytes": 154232
         },
         {
           "date": "2026-12-26",
@@ -2025,8 +1948,7 @@
         {
           "date": "2026-12-27",
           "file": "hi-en/2026-12-27.json.gz",
-          "bytes": 154197,
-          "archive": false
+          "bytes": 154197
         },
         {
           "date": "2026-12-28",

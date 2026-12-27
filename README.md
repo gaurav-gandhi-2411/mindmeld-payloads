@@ -10,6 +10,3 @@ decodes every added or modified payload to check its schema, rank permutation, a
 the vendored blocklist (`ci/blocklist.txt`, regenerated from the generator). Run it locally
 with `python ci/validate_payloads.py origin/main`.
 
-In `manifest.json`, `"archive": false` keeps a played day out of the app's archive. The flags are
-written by `generator/archive_check.py --write` in the mindmeld repository.
-
