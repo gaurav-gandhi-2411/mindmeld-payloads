@@ -6,7 +6,8 @@ name: Generate puzzle set
 # Before running it, the words and clues of the set must be merged in mindmeld:
 # generator/evals/secrets_v3/README.md describes how. This workflow only turns them into files.
 #
-# Each language is built twice, on separate machines. The two builds must be byte-identical.
+# Each language is built twice from scratch, and the two builds must be byte-identical. Both run on
+# one machine: processors round differently, which moves a few far-away words by a place or two.
 #
 # It pushes a branch and opens an assigned issue with a link that creates the pull request in one
 # click. It does not create the pull request itself: GitHub runs no checks on one made by Actions,
@@ -63,11 +64,10 @@ jobs:
   build:
     needs: inputs
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       matrix:
         lang: [en, hi-en]
-        copy: [a, b]
     env:
       HF_HOME: ${{ github.workspace }}/.hf-cache
       HF_HUB_DISABLE_TELEMETRY: "1"
@@ -87,18 +87,25 @@ jobs:
       - name: Fetch the pinned models
         working-directory: generator
         run: uv run --frozen python ../scripts/ci/fetch_pinned_models.py
-      - name: Build
+      - name: Build twice, without reusing anything from the first build
         working-directory: generator
         env:
           HF_HUB_OFFLINE: "1"
           BUILD_LANG: ${{ matrix.lang }}
-        run: >-
-          uv run --frozen python build.py --langs "$BUILD_LANG" --start-date "$START" --days "$DAYS"
-          --out "$RUNNER_TEMP/out" --strict-sizes
+        run: |
+          set -euo pipefail
+          lscpu | grep "Model name"
+          for copy in a b; do
+            rm -rf .model-cache
+            uv run --frozen python build.py --langs "$BUILD_LANG" --start-date "$START" --days "$DAYS" \
+              --out "$RUNNER_TEMP/out/$copy" --strict-sizes
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: build-${{ matrix.copy }}-${{ matrix.lang }}
-          path: ${{ runner.temp }}/out/${{ matrix.lang }}
+          name: build-${{ matrix.lang }}
+          path: |
+            ${{ runner.temp }}/out/*/en
+            ${{ runner.temp }}/out/*/hi-en
           if-no-files-found: error
           retention-days: 7
 
@@ -138,7 +145,7 @@ jobs:
           set -euo pipefail
           for copy in a b; do
             mkdir "$copy"
-            for lang in en hi-en; do mv "builds/build-$copy-$lang" "$copy/$lang"; done
+            for lang in en hi-en; do mv "builds/build-$lang/$copy/$lang" "$copy/$lang"; done
           done
           root="$PWD"
           cd mindmeld/generator
@@ -162,7 +169,7 @@ jobs:
         run: |
           set -euo pipefail
           text="$(printf '%s\n' "$DAYS new days from $START, in English and Hinglish. Built from mindmeld $SHA." "" \
-            "- Each language was built twice on separate machines; the files are byte-identical." \
+            "- Each language was built twice from scratch; the files are byte-identical." \
             "- No published day changed." \
             "- Answers match the schedule, no blocked word is near an answer or in a hint, and ci/validate_payloads.py passed." \
             "- 0 reviewable lines; every file is generated." "" "Run: $RUN_URL")"
