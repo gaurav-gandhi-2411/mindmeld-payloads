@@ -595,7 +595,8 @@
         {
           "date": "2026-12-30",
           "file": "en/2026-12-30.json.gz",
-          "bytes": 777243
+          "bytes": 777243,
+          "archive": false
         },
         {
           "date": "2026-12-31",
@@ -2036,12 +2037,14 @@
         {
           "date": "2026-12-29",
           "file": "hi-en/2026-12-29.json.gz",
-          "bytes": 154171
+          "bytes": 154171,
+          "archive": false
         },
         {
           "date": "2026-12-30",
           "file": "hi-en/2026-12-30.json.gz",
-          "bytes": 154342
+          "bytes": 154342,
+          "archive": false
         },
         {
           "date": "2026-12-31",
