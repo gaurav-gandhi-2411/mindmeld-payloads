@@ -17,6 +17,8 @@ Two rules, both hard failures:
    - ranks: `words` maps n distinct hashes to ranks that are exactly 1..n, and `n` matches;
    - `accepts` (optional) lists further hashes in `words`, for other forms of the answer that
      also win (mango / mangoes): each has rank 1 and none counts towards `n`;
+   - `near` (optional, hi-en only) lists hashes of the answer's English names, which the app
+     answers with "say it in Hindi": none may win or be blocklisted;
    - the decoded answer hashes to the rank-1 entry (so it is in the vocab);
    - `alt` ranks are in 1..n and never collide with `words` keys;
    - hints point at the rank stored for that word;
@@ -60,6 +62,8 @@ REQUIRED = {
 # 2, not 1: the monitor and any client clock ahead of UTC can already touch tomorrow.
 MIN_UNPLAYED_LEAD_DAYS = 2
 MAX_ACCEPTS = 12
+MAX_NEAR = 12
+HASH = re.compile(r"[0-9a-f]{12}")
 
 
 def utc_today() -> dt.date:
@@ -142,6 +146,15 @@ def validate_payload(p: object, blocklist: set[str], path: str = "") -> list[str
             errs.append(f"{path}: alt key {k} collides with a words key")
         if not (isinstance(v, list) and v and isinstance(v[0], int) and 1 <= v[0] <= n):
             errs.append(f"{path}: alt rank out of range for {k}")
+    near = p.get("near", [])
+    if not (isinstance(near, list) and all(isinstance(h, str) and HASH.fullmatch(h) for h in near)):
+        return [*errs, f"{path}: near must be a list of 12-character hashes"]
+    if "near" in p and (not near or len(set(near)) != len(near) or len(near) > MAX_NEAR):
+        errs.append(f"{path}: near is empty, has duplicates or more than {MAX_NEAR} entries")
+    if near and p["lang"] != "hi-en":
+        errs.append(f"{path}: near is only for hi-en")
+    if any((words.get(h) or alt.get(h) or [None])[0] == 1 for h in near):
+        errs.append(f"{path}: a near entry is a word that wins")
     for h in p["hints"]:
         if not (isinstance(h, list) and len(h) >= 2):
             errs.append(f"{path}: malformed hint {h!r}")
@@ -150,9 +163,9 @@ def validate_payload(p: object, blocklist: set[str], path: str = "") -> list[str
             errs.append(f"{path}: hint '{h[1]}' rank {h[0]} does not match words")
     single = {w for w in blocklist if " " not in w}
     blocked_hashes = {word_hash(w, salt) for w in single}
-    hits = [k for k in (*words, *alt) if k in blocked_hashes]
+    hits = [k for k in (*words, *alt, *near) if k in blocked_hashes]
     if hits:
-        errs.append(f"{path}: {len(hits)} blocklisted word(s) hashed in words/alt")
+        errs.append(f"{path}: {len(hits)} blocklisted word(s) hashed in words/alt/near")
     text = " ".join([p["clue"], *(str(h[1]) for h in p["hints"] if isinstance(h, list))]).lower()
     tokens = set(TOKEN.findall(text))
     bad = sorted((tokens & single) | {w for w in blocklist if " " in w and w in text})
