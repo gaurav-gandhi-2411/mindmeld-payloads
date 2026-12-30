@@ -33,19 +33,25 @@ def problems(base: str, head: str) -> list[str]:
         elif (status, mode, path) != ("M", REGULAR_FILE, "manifest.json"):
             found.append(f"{path}: only new days and manifest.json may change ({status}, {mode})")
     old, new = (json.loads(git("show", f"{ref}:manifest.json")) for ref in (base, head))
-    listed: set[str] = set()
     if old["langs"].keys() != new["langs"].keys():
         found.append("manifest.json: the languages changed")
         return found
+    listed: list[str] = []
     for lang, section in old["langs"].items():
-        published, days = section["days"], new["langs"][lang]["days"]
-        if days[: len(published)] != published:
-            found.append(f"manifest.json: a published {lang} day was changed or removed")
-        later = days[len(published) :]
-        if any(d["date"] <= published[-1]["date"] for d in later):
-            found.append(f"manifest.json: a new {lang} day is not after the last published one")
-        listed |= {d["file"] for d in later}
-    if listed != added:
+        count, days = len(section["days"]), new["langs"][lang]["days"]
+        later, new["langs"][lang]["days"] = days[count:], days[:count]
+        dates = [d.get("date", "") for d in later]
+        if dates != sorted(set(dates)) or min(dates, default="9") <= section["days"][-1]["date"]:
+            found.append(f"manifest.json: the new {lang} days are not after the last published one")
+        for entry in later:
+            file = f"{lang}/{entry.get('date')}.json.gz"
+            if entry != {"date": entry.get("date"), "file": file, "bytes": entry.get("bytes")}:
+                found.append(f"manifest.json: a new {lang} entry has a wrong file or extra fields")
+            listed.append(file)
+    # What is left of the new manifest must be the old one.
+    if {**new, "generated_at": 0} != {**old, "generated_at": 0}:
+        found.append("manifest.json: something other than the new days changed")
+    if sorted(listed) != sorted(added):
         found.append("manifest.json: the new days listed are not the files added")
     return found
 
