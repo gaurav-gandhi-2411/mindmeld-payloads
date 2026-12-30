@@ -1,0 +1,213 @@
+name: Generate puzzle set
+
+# Builds the next puzzle set and proposes it as a pull request. It never writes to main and never
+# touches a published day (generator/add_set.py in mindmeld stops if a day already exists).
+#
+# It always builds from mindmeld's main. The words and clues of the set must be merged there first:
+# generator/evals/secrets_v3/README.md describes how. This workflow only turns them into files.
+#
+# Each language is built twice from scratch, and the two builds must be byte-identical. Both run on
+# one machine: in a trial on two machines, up to 7% of a day's words ranked 1 to 4 places apart,
+# probably because processors round differently.
+#
+# It pushes a branch and opens an assigned issue with a link that creates the pull request in one
+# click. It does not create the pull request itself: this repository does not let Actions do that,
+# and GitHub does not start the required checks on such a pull request by itself.
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: "First day of the set, YYYY-MM-DD. The day after the last published one."
+        type: string
+        required: true
+      days:
+        description: "Number of days"
+        type: string
+        default: "180"
+
+concurrency:
+  group: generate-set
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  START: ${{ inputs.start_date }}
+  DAYS: ${{ inputs.days }}
+
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.pin.outputs.sha }}
+    steps:
+      # One commit for every job, even if the branch moves while this runs.
+      - id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$START" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::start_date must be YYYY-MM-DD"; exit 1; }
+          [[ "$DAYS" =~ ^[1-9][0-9]{0,2}$ ]] || { echo "::error::days must be 1 to 999"; exit 1; }
+          last=$(gh api "repos/$GITHUB_REPOSITORY/contents/manifest.json" -H "Accept: application/vnd.github.raw" \
+            --jq '[.langs[].days[-1].date] | max')
+          want=$(date -u -d "$last + 1 day" +%F)
+          [ "$START" = "$want" ] || { echo "::error::start_date must be $want, the day after the last published one"; exit 1; }
+          sha=$(gh api "repos/$GITHUB_REPOSITORY_OWNER/mindmeld/commits/main" --jq .sha)
+          echo "Building from mindmeld $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        lang: [en, hi-en]
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf-cache
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/mindmeld
+          ref: ${{ needs.inputs.outputs.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: generator/uv.lock
+      - name: Install the generator
+        working-directory: generator
+        run: uv sync --frozen --python 3.13
+      - name: Fetch the pinned models
+        working-directory: generator
+        run: uv run --frozen python ../scripts/ci/fetch_pinned_models.py
+      - name: Build twice, without reusing anything from the first build
+        working-directory: generator
+        env:
+          HF_HUB_OFFLINE: "1"
+          BUILD_LANG: ${{ matrix.lang }}
+        run: |
+          set -euo pipefail
+          lscpu | grep "Model name"
+          for copy in a b; do
+            rm -rf .model-cache
+            uv run --frozen python build.py --langs "$BUILD_LANG" --start-date "$START" --days "$DAYS" \
+              --out "$RUNNER_TEMP/out/$copy" --strict-sizes
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.lang }}
+          path: |
+            ${{ runner.temp }}/out/*/en
+            ${{ runner.temp }}/out/*/hi-en
+          if-no-files-found: error
+          retention-days: 7
+
+  # Runs the generator and its packages, so it gets no write permission.
+  check:
+    needs: [inputs, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: payloads
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/mindmeld
+          ref: ${{ needs.inputs.outputs.sha }}
+          path: mindmeld
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: mindmeld/generator/uv.lock
+      - uses: actions/download-artifact@v4
+        with:
+          path: builds
+      - name: Compare the builds, check every day and add the files
+        run: |
+          set -euo pipefail
+          for copy in a b; do
+            mkdir "$copy"
+            for lang in en hi-en; do mv "builds/build-$lang/$copy/$lang" "$copy/$lang"; done
+          done
+          root="$PWD"
+          cd mindmeld/generator
+          uv sync --frozen --python 3.13
+          uv run --frozen python add_set.py "$root/payloads" "$root/a" "$root/b" "$DAYS"
+      - name: Keep the new files and the new manifest
+        run: |
+          set -euo pipefail
+          mkdir -p new/en new/hi-en
+          cd payloads
+          git ls-files --others --exclude-standard en hi-en | xargs -I{} cp {} ../new/{}
+          cp manifest.json ../new/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: new-files
+          path: new
+          if-no-files-found: error
+          retention-days: 7
+
+  # Has write permission, so it runs nothing but git, gh and this repository's own validator.
+  propose:
+    needs: [inputs, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # push the new branch
+      issues: write # say that it is ready
+    env:
+      SHA: ${{ needs.inputs.outputs.sha }}
+      BRANCH: data/set-from-${{ inputs.start_date }}-${{ github.run_id }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: payloads
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-files
+          path: new
+      - name: Commit, run the repository's own validator, then push
+        working-directory: payloads
+        run: |
+          set -euo pipefail
+          cp ../new/en/*.json.gz en/
+          cp ../new/hi-en/*.json.gz hi-en/
+          cp ../new/manifest.json manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add en hi-en manifest.json
+          git diff --cached --stat | tail -1
+          git commit -q -m "feat: puzzles from $START, $DAYS days" -m "Built by $RUN_URL at mindmeld $SHA."
+          python3 ci/check_only_adds.py HEAD~1 HEAD
+          python3 ci/validate_payloads.py HEAD~1 HEAD
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+      - name: Open the issue with the pull request link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          text="$(printf '%s\n' "$DAYS new days from $START, in English and Hinglish. Built from mindmeld $SHA." "" \
+            "- Each language was built twice from scratch; the files are byte-identical." \
+            "- No published day changed." \
+            "- Answers match the schedule, no answer repeats within a year, no blocked word is near an answer or in a hint, and ci/validate_payloads.py passed." \
+            "- 0 reviewable lines; every file is generated." "" "Run: $RUN_URL")"
+          query=$(jq -rn --arg t "feat: puzzles from $START, $DAYS days" --arg b "$text" \
+            '"expand=1&title=\($t|@uri)&body=\($b|@uri)"')
+          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?$query"
+          gh issue create --repo "$GITHUB_REPOSITORY" --assignee "$GITHUB_REPOSITORY_OWNER" \
+            --title "Puzzle set from $START is ready" \
+            --body "$(printf '%s\n' "**[Create the pull request]($link)**, then merge it when its checks are green." "" "$text" "" "Close this issue after the merge.")"
