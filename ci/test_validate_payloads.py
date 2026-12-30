@@ -100,6 +100,30 @@ class ValidatePayloadTest(unittest.TestCase):
         p["accepts"] = [vp.word_hash("dream", SALT)]
         self.assertTrue(any("rank-1" in e for e in self.check(p)))
 
+    def with_near(self, *words: str, lang: str = "hi-en") -> list[str]:
+        p = make_payload()
+        p["lang"] = lang
+        p["near"] = [vp.word_hash(w, SALT) for w in words]
+        return vp.validate_payload(p, BLOCK)
+
+    def test_english_names_pass(self) -> None:
+        self.assertEqual(self.with_near("vision", "reverie"), [])
+
+    def test_bad_english_name_lists_fail(self) -> None:
+        for errs, want in (
+            (self.with_near("dream"), "wins"),
+            (self.with_near("badword"), "blocklisted"),
+            (self.with_near("vision", "vision"), "duplicates"),
+            (self.with_near(), "empty"),
+            (self.with_near("vision", lang="en"), "only for hi-en"),
+        ):
+            self.assertTrue(any(want in e for e in errs), (want, errs))
+
+    def test_near_must_be_hashes(self) -> None:
+        p = make_payload()
+        p["near"] = ["dream"]
+        self.assertTrue(any("12-character" in e for e in self.check(p)))
+
     def test_answer_not_rank_one_fails(self) -> None:
         p = make_payload()
         p["s"] = encode_answer("sleep", SALT)
