@@ -191,6 +191,7 @@ jobs:
           git add en hi-en manifest.json
           git diff --cached --stat | tail -1
           git commit -q -m "feat: puzzles from $START, $DAYS days" -m "Built by $RUN_URL at mindmeld $SHA."
+          python3 ci/check_only_adds.py HEAD~1 HEAD
           python3 ci/validate_payloads.py HEAD~1 HEAD
           git push origin "HEAD:refs/heads/$BRANCH"
 
